@@ -1,0 +1,108 @@
+---
+import Base from "../layouts/Base.astro";
+import TrackProgress from "../components/TrackProgress";
+import Achievements from "../components/Achievements";
+import Timeline from "../components/Timeline";
+import ExportImport from "../components/ExportImport";
+---
+
+<Base title="My Learning Path — Unsloth Study Companion">
+  <div class="max-w-4xl mx-auto space-y-8">
+    <div class="text-center">
+      <h1 class="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-2">📈 My Learning Path</h1>
+      <p class="text-lg text-gray-600 dark:text-gray-300">
+        Track your progress, view achievements, and see your learning timeline
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <div class="lg:col-span-2">
+        <TrackProgress client:load />
+      </div>
+      
+      <div class="space-y-6">
+        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-6">
+          <h3 class="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-3">🎯 Quick Stats</h3>
+          <div id="quick-stats" class="space-y-2 text-sm text-blue-800 dark:text-blue-200">
+            <!-- Stats will be populated by JavaScript -->
+          </div>
+        </div>
+
+        <div class="bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-lg p-6">
+          <h3 class="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-3">💾 Data Management</h3>
+          <ExportImport client:load />
+        </div>
+      </div>
+    </div>
+
+    <Achievements client:load />
+    
+    <Timeline client:load />
+  </div>
+
+  <script>
+    // Update quick stats
+    function updateQuickStats() {
+      const progress = JSON.parse(localStorage.getItem('unsloth-progress') || '{"quizzes":{}, "checklists":{}}');
+      
+      // Calculate total progress
+      const allLessons = [
+        'model-requirements', 'setup-install', 'choosing-models',
+        'fine-tuning-guide', 'lora-hyperparameters', 'datasets-guide',
+        'reinforcement-learning', 'model-deployment'
+      ];
+      
+      let totalQuizzes = 0;
+      let completedQuizzes = 0;
+      let totalChecklists = 0;
+      let completedChecklists = 0;
+      
+      allLessons.forEach(lessonId => {
+        const quiz = progress.quizzes[lessonId] || {};
+        const checklist = progress.checklists[lessonId] || {};
+        
+        const quizAnswers = Object.values(quiz);
+        const checklistItems = Object.values(checklist);
+        
+        totalQuizzes += quizAnswers.length;
+        completedQuizzes += quizAnswers.filter(answer => answer.isCorrect).length;
+        
+        totalChecklists += checklistItems.length;
+        completedChecklists += checklistItems.filter(item => item.completed).length;
+      });
+      
+      const totalItems = totalQuizzes + totalChecklists;
+      const completedItems = completedQuizzes + completedChecklists;
+      const overallProgress = totalItems > 0 ? Math.round((completedItems / totalItems) * 100) : 0;
+      
+      const statsElement = document.getElementById('quick-stats');
+      if (statsElement) {
+        statsElement.innerHTML = `
+          <div class="flex justify-between">
+            <span>Overall Progress:</span>
+            <span class="font-medium">${overallProgress}%</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Quiz Questions:</span>
+            <span class="font-medium">${completedQuizzes}/${totalQuizzes}</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Checklist Items:</span>
+            <span class="font-medium">${completedChecklists}/${totalChecklists}</span>
+          </div>
+          <div class="flex justify-between">
+            <span>Lessons Visited:</span>
+            <span class="font-medium">${Object.keys({...progress.quizzes, ...progress.checklists}).length}/${allLessons.length}</span>
+          </div>
+        `;
+      }
+    }
+    
+    // Update stats on page load and when storage changes
+    updateQuickStats();
+    window.addEventListener('storage', updateQuickStats);
+    
+    // Custom event for when progress is updated within the same page
+    window.addEventListener('progressUpdated', updateQuickStats);
+  </script>
+</Base>

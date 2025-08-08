@@ -1,0 +1,48 @@
+---
+title: "Unsloth Requirements & Hardware"
+id: "model-requirements"
+track: "Core Fundamentals"
+order: 1
+---
+
+import Quiz from "../../components/Quiz.tsx";
+import { Check } from "../../components/Checklist.tsx";
+import Base from "../../layouts/Base.astro";
+
+<Base title="Unsloth Requirements & Hardware">
+  <h1>🛠️ Unsloth Requirements & Hardware</h1>
+  <p>Objectives: Understand GPU requirements, VRAM needs, and environment setup.</p>
+
+  ## What You'll Learn
+  - GPU compatibility and VRAM requirements
+  - Platform support (Windows, Linux, Google Colab)
+  - Environment setup best practices
+
+  ## Hardware Requirements
+
+  ### GPU Support
+  Unsloth supports NVIDIA GPUs with compute capability 6.0+:
+  - **RTX 4090/4080**: Excellent for large models (24GB/16GB VRAM)
+  - **RTX 3090/3080**: Good for medium models (24GB/10GB VRAM)
+  - **RTX 4060/3060**: Entry-level fine-tuning (8GB VRAM)
+  - **Google Colab**: Free T4 (15GB), paid A100 (40GB)
+
+  ### VRAM Guidelines
+  - **4-8GB**: Small models (1B-3B parameters) with QLoRA
+  - **8-16GB**: Medium models (7B-8B parameters) with LoRA/QLoRA
+  - **16-24GB**: Large models (13B-70B parameters) with optimizations
+  - **24GB+**: Full fine-tuning of larger models
+
+  ## Checklist
+  <Check id="gpu-check">Verified GPU compute capability ≥ 6.0</Check>
+  <Check id="vram-calc">Calculated VRAM needs for target model size</Check>
+  <Check id="platform-ready">Environment ready (CUDA, Python, conda/pip)</Check>
+  <Check id="colab-backup">Google Colab account ready as backup option</Check>
+
+  ## Quick Quiz
+  <Quiz lessonId="model-requirements" items={[
+    { id:"q1", q:"What's the minimum VRAM for fine-tuning a 7B model with QLoRA?", choices:["4GB","8GB","16GB","24GB"], answer:1, explain:"QLoRA allows 7B models to fit in 8GB VRAM through 4-bit quantization." },
+    { id:"q2", q:"Which platform offers the most VRAM for free users?", choices:["Local RTX 3060","Google Colab T4","Kaggle","Local RTX 4060"], answer:1, explain:"Google Colab T4 provides 15GB VRAM for free users." },
+    { id:"q3", q:"What's the key advantage of using QLoRA over LoRA?", choices:["Faster training","Lower VRAM usage","Better accuracy","Simpler setup"], answer:1, explain:"QLoRA uses 4-bit quantization to dramatically reduce VRAM requirements." }
+  ]} />
+</Base>

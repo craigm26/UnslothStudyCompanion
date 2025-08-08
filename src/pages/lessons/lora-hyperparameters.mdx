@@ -1,0 +1,76 @@
+---
+title: "LoRA Hyperparameters Guide"
+id: "lora-hyperparameters"
+track: "Fine-tuning Mastery"
+order: 2
+---
+
+import Quiz from "../../components/Quiz.tsx";
+import { Check } from "../../components/Checklist.tsx";
+import Base from "../../layouts/Base.astro";
+
+<Base title="LoRA Hyperparameters Guide">
+  <h1>🧠 LoRA Hyperparameters Guide</h1>
+  <p>Objectives: Understand key hyperparameters and their impact on training quality and efficiency.</p>
+
+  ## Key LoRA Hyperparameters
+
+  ### Rank (r)
+  **What it controls**: Size of the low-rank matrices
+  - **Low rank (4-16)**: Fewer parameters, faster training, less overfitting risk
+  - **High rank (32-128)**: More parameters, potentially better performance, higher overfitting risk
+  - **Sweet spot**: Usually 16-64 for most tasks
+
+  ### Alpha (α)
+  **What it controls**: Scaling factor for LoRA weights
+  - **Low alpha (8-16)**: Conservative updates, stable training
+  - **High alpha (32-128)**: Aggressive updates, faster adaptation
+  - **Rule of thumb**: Often set to 2x the rank value
+
+  ### Learning Rate
+  **What it controls**: Step size for weight updates
+  - **Too low (1e-6)**: Slow convergence, might not learn
+  - **Too high (1e-3)**: Unstable training, divergence
+  - **Recommended**: 1e-4 to 5e-4 for most tasks
+
+  ### Batch Size & Gradient Accumulation
+  **What it controls**: Training stability and VRAM usage
+  - **Small batch (1-2)**: Lower VRAM, noisier gradients
+  - **Large batch (8-16)**: Higher VRAM, stabler gradients
+  - **Gradient accumulation**: Simulates larger batches without extra VRAM
+
+  ## Hyperparameter Tuning Strategy
+
+  1. **Start Conservative**: Low rank (16), moderate alpha (32), safe learning rate (2e-4)
+  2. **Monitor Training**: Watch loss curves, check for overfitting
+  3. **Iterate**: Adjust one parameter at a time
+  4. **Validate**: Test on held-out data
+
+  ## Common Patterns by Task
+
+  ### Instruction Following
+  - Rank: 16-32, Alpha: 32-64, LR: 2e-4
+  - Focus on stability over aggressive learning
+
+  ### Domain Adaptation
+  - Rank: 32-64, Alpha: 64-128, LR: 1e-4
+  - Higher capacity for domain-specific knowledge
+
+  ### Code Generation
+  - Rank: 64-128, Alpha: 128-256, LR: 1e-4
+  - Need higher capacity for syntax patterns
+
+  ## Checklist
+  <Check id="understand-rank">Understand rank vs model capacity trade-off</Check>
+  <Check id="alpha-ratio">Know alpha-to-rank ratio guidelines</Check>
+  <Check id="lr-range">Learning rate range for different scenarios</Check>
+  <Check id="batch-strategy">Batch size and gradient accumulation strategy</Check>
+  <Check id="task-patterns">Task-specific hyperparameter patterns</Check>
+
+  ## Quick Quiz
+  <Quiz lessonId="lora-hyperparameters" items={[
+    { id:"q1", q:"What happens when you increase LoRA rank?", choices:["Training gets faster","Model capacity increases","VRAM usage decreases","Learning rate should increase"], answer:1, explain:"Higher rank means larger adapter matrices, increasing model capacity but also parameters to train." },
+    { id:"q2", q:"If your model isn't learning enough, which should you try first?", choices:["Increase batch size","Increase learning rate","Decrease rank","Increase alpha"], answer:3, explain:"Increasing alpha scales the LoRA contribution more aggressively, often the safest first adjustment." },
+    { id:"q3", q:"For a domain adaptation task, what's a good starting rank?", choices:["8","16","32","128"], answer:2, explain:"32 provides good capacity for domain knowledge while maintaining training stability." }
+  ]} />
+</Base>

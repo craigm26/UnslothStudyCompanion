@@ -1,0 +1,25 @@
+---
+title: "Install & Verify Unsloth"
+id: "setup-install"
+track: "Setup"
+---
+
+import Quiz from "../../components/Quiz.tsx";
+import { Check } from "../../components/Checklist.tsx";
+import Base from "../../layouts/Base.astro";
+
+<Base title="Install & Verify">
+  <h1>Install & Verify Unsloth</h1>
+  <p>Objectives: Install Unsloth, verify GPU & Torch, pin versions.</p>
+
+  <h2>Checklist</h2>
+  <Check id="gpu-ok">GPU/VRAM meets requirements</Check>
+  <Check id="unsloth-installed">Installed Unsloth + torch; version pinned</Check>
+  <Check id="sanity-run">Ran a tiny LoRA toy example</Check>
+
+  <h2>Quick Quiz</h2>
+  <Quiz lessonId="setup-install" items={[
+    { id:"q1", q:"What should you verify post-install?", choices:["Python only","GPU, VRAM, torch, unsloth versions","Just pip list"], answer:1, explain:"Verify hardware + lib versions pinned."},
+    { id:"q2", q:"Why pin versions?", choices:["For fun","Reproducibility and fewer env bugs","It’s mandatory by pip"], answer:1}
+  ]} />
+</Base>

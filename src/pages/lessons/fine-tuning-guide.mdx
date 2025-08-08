@@ -1,0 +1,59 @@
+---
+title: "Fine-tuning LLMs Guide"
+id: "fine-tuning-guide"
+track: "Fine-tuning Mastery"
+order: 1
+---
+
+import Quiz from "../../components/Quiz.tsx";
+import { Check } from "../../components/Checklist.tsx";
+import Base from "../../layouts/Base.astro";
+
+<Base title="Fine-tuning LLMs Guide">
+  <h1>🧬 Fine-tuning LLMs Guide</h1>
+  <p>Objectives: Master the fundamentals of fine-tuning with LoRA and QLoRA techniques.</p>
+
+  ## What is Fine-tuning?
+
+  Fine-tuning allows you to customize a pre-trained model's behavior for specific tasks:
+  - **Update Knowledge**: Inject domain-specific information
+  - **Customize Behavior**: Adjust tone, style, and response patterns
+  - **Optimize Performance**: Improve accuracy for particular use cases
+
+  ## LoRA vs QLoRA
+
+  ### LoRA (Low-Rank Adaptation)
+  - Trains small matrices while freezing original weights
+  - Uses 16-bit precision
+  - Faster training, moderate VRAM usage
+  - Good for medium-sized models
+
+  ### QLoRA (Quantized LoRA)
+  - Combines LoRA with 4-bit quantization
+  - Dramatically reduces VRAM requirements
+  - Enables large model fine-tuning on consumer hardware
+  - Slight performance trade-off for massive memory savings
+
+  ## Fine-tuning Process
+
+  1. **Choose Your Model**: Start with instruct models for better results
+  2. **Prepare Dataset**: Format data correctly (alpaca, chat, etc.)
+  3. **Set Hyperparameters**: Learning rate, rank, alpha values
+  4. **Train**: Monitor loss and avoid overfitting
+  5. **Evaluate**: Test on validation set
+  6. **Deploy**: Save to GGUF, Ollama, or vLLM format
+
+  ## Checklist
+  <Check id="understand-methods">Understand LoRA vs QLoRA trade-offs</Check>
+  <Check id="model-chosen">Selected appropriate base/instruct model</Check>
+  <Check id="dataset-ready">Dataset formatted and validated</Check>
+  <Check id="hyperparams-set">Hyperparameters configured for task</Check>
+  <Check id="training-plan">Training strategy and evaluation plan ready</Check>
+
+  ## Quick Quiz
+  <Quiz lessonId="fine-tuning-guide" items={[
+    { id:"q1", q:"What's the main advantage of LoRA over full fine-tuning?", choices:["Better accuracy","Lower computational cost","Faster inference","Larger model support"], answer:1, explain:"LoRA only trains small adapter matrices, dramatically reducing compute and memory needs." },
+    { id:"q2", q:"When would you choose QLoRA over LoRA?", choices:["When you need maximum accuracy","When VRAM is limited","When training speed is critical","When using small models"], answer:1, explain:"QLoRA uses 4-bit quantization to enable fine-tuning larger models on limited VRAM." },
+    { id:"q3", q:"Which model type is generally better for fine-tuning?", choices:["Base models","Instruct models","Code models","Chat models"], answer:1, explain:"Instruct models already understand instruction-following, making them easier to fine-tune for specific tasks." }
+  ]} />
+</Base>

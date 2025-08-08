@@ -1,0 +1,25 @@
+---
+title: "Choosing Models"
+id: "choosing-models"
+track: "Models"
+---
+
+import Quiz from "../../components/Quiz.tsx";
+import { Check } from "../../components/Checklist.tsx";
+import Base from "../../layouts/Base.astro";
+
+<Base title="Choosing Models">
+  <h1>Choosing Models</h1>
+  <p>Objectives: Understand base vs. instruct, context length, and VRAM fit.</p>
+
+  <h2>Checklist</h2>
+  <Check id="know-task">Identify your fine-tune task and data size</Check>
+  <Check id="model-fit">Pick candidate models that fit VRAM</Check>
+  <Check id="context-len">Note context-length requirements</Check>
+
+  <h2>Quick Quiz</h2>
+  <Quiz lessonId="choosing-models" items={[
+    { id:"q1", q:"Why does VRAM matter for choosing a model?", choices:["It doesn’t","Determines feasible batch size and model size","Only affects CPU"], answer:1 },
+    { id:"q2", q:"When would you prefer an instruct-tuned base?", choices:["General pretraining","Inference-only tasks","When you need instruction following out-of-the-box"], answer:2 }
+  ]} />
+</Base>

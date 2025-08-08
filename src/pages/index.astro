@@ -1,0 +1,45 @@
+---
+import Base from "../layouts/Base.astro";
+import ExportImport from "../components/ExportImport";
+import TrackProgress from "../components/TrackProgress";
+import React from "react";
+---
+<Base title="Unsloth Study Companion — Home">
+  <div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-primary mb-4">🦥 Unsloth Study Companion</h1>
+    <p class="text-lg text-secondary mb-8">
+      Master Unsloth fine-tuning with this gamified, progress-tracking study path. 
+      Learn from beginner setup to advanced deployment techniques.
+    </p>
+    
+    <div class="mb-8">
+      <ExportImport client:load />
+    </div>
+    
+    <div class="stats-card mb-8" style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.1), rgba(99, 102, 241, 0.1));">
+      <h2 class="text-xl font-semibold text-primary mb-2">📚 About This Study Companion</h2>
+      <p class="text-secondary mb-4">
+        This interactive study companion is based on the official 
+        <a href="https://docs.unsloth.ai" class="underline font-medium" style="color: var(--accent-blue);" target="_blank" rel="noopener">
+          Unsloth documentation
+        </a>. 
+        Complete lessons, take quizzes, and track your progress as you master LLM fine-tuning.
+      </p>
+      <div class="text-sm text-secondary mb-4">
+        <strong>Features:</strong> Interactive quizzes • Progress tracking • Checklists • Achievements • Export/import your data
+      </div>
+      <div class="flex gap-3">
+        <a href="/my-path" class="inline-flex items-center p-3 rounded-md font-medium text-sm" style="background-color: var(--accent-blue); color: white;">
+          📈 View My Progress
+        </a>
+        <a href="#tracks" class="inline-flex items-center p-3 rounded-md font-medium text-sm border" style="border-color: var(--accent-blue); color: var(--accent-blue);">
+          🚀 Start Learning
+        </a>
+      </div>
+    </div>
+    
+    <div id="tracks">
+      <TrackProgress client:load />
+    </div>
+  </div>
+</Base>

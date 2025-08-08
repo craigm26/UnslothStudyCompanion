@@ -1,0 +1,105 @@
+---
+title: "Datasets Guide"
+id: "datasets-guide"
+track: "Fine-tuning Mastery"
+order: 3
+---
+
+import Quiz from "../../components/Quiz.tsx";
+import { Check } from "../../components/Checklist.tsx";
+import Base from "../../layouts/Base.astro";
+
+<Base title="Datasets Guide">
+  <h1>📈 Datasets Guide</h1>
+  <p>Objectives: Learn to prepare, structure, and validate datasets for effective fine-tuning.</p>
+
+  ## Dataset Formats
+
+  ### Alpaca Format
+  ```json
+  {
+    "instruction": "What is machine learning?",
+    "input": "",
+    "output": "Machine learning is a subset of AI..."
+  }
+  ```
+
+  ### Chat Format
+  ```json
+  {
+    "messages": [
+      {"role": "user", "content": "Explain quantum computing"},
+      {"role": "assistant", "content": "Quantum computing uses..."}
+    ]
+  }
+  ```
+
+  ### ShareGPT Format
+  ```json
+  {
+    "conversations": [
+      {"from": "human", "value": "How do neural networks work?"},
+      {"from": "gpt", "value": "Neural networks are..."}
+    ]
+  }
+  ```
+
+  ## Dataset Quality Guidelines
+
+  ### Size Recommendations
+  - **Small tasks**: 100-500 examples (basic instruction following)
+  - **Medium tasks**: 500-2000 examples (domain adaptation)
+  - **Large tasks**: 2000+ examples (complex reasoning)
+
+  ### Quality over Quantity
+  - **Diverse examples**: Cover different aspects of your task
+  - **Consistent format**: Same structure throughout
+  - **Clear instructions**: Unambiguous prompts
+  - **Quality responses**: Accurate, helpful outputs
+
+  ## Data Validation Checklist
+
+  ### Format Validation
+  - JSON structure is valid
+  - Required fields present in all examples
+  - Consistent role names (user/assistant, human/gpt)
+  - No empty required fields
+
+  ### Content Validation
+  - Token length within model limits (usually 2048-4096)
+  - No harmful or biased content
+  - Instructions are clear and actionable
+  - Responses are relevant and accurate
+
+  ### Synthetic Data Generation
+  Use local LLMs to generate training data:
+  - **Pros**: Consistent format, large scale, cost-effective
+  - **Cons**: May lack real-world diversity, potential biases
+  - **Best practice**: Mix synthetic with real data
+
+  ## Advanced Techniques
+
+  ### Data Augmentation
+  - Rephrase instructions while keeping meaning
+  - Add context variations
+  - Include negative examples (what not to do)
+
+  ### Curriculum Learning
+  - Start with simpler examples
+  - Gradually increase complexity
+  - Monitor model progression
+
+  ## Checklist
+  <Check id="format-chosen">Selected appropriate dataset format</Check>
+  <Check id="size-adequate">Dataset size matches task complexity</Check>
+  <Check id="quality-checked">Validated data quality and consistency</Check>
+  <Check id="tokens-verified">Checked token lengths and limits</Check>
+  <Check id="splits-ready">Train/validation splits prepared</Check>
+
+  ## Quick Quiz
+  <Quiz lessonId="datasets-guide" items={[
+    { id:"q1", q:"What's the minimum recommended dataset size for basic instruction following?", choices:["50 examples","100-500 examples","1000+ examples","5000+ examples"], answer:1, explain:"100-500 high-quality examples are often sufficient for basic instruction following tasks." },
+    { id:"q2", q:"Which is most important for dataset quality?", choices:["Large size","Diverse examples","Perfect grammar","Long responses"], answer:1, explain:"Diversity ensures the model learns to handle various scenarios within your task domain." },
+    { id:"q3", q:"What should you check during data validation?", choices:["Only JSON syntax","Only token length","Format, content, and token length","Only response quality"], answer:2, explain:"Comprehensive validation includes format consistency, content quality, and technical constraints like token limits." }
+  ]} />
+</Base>

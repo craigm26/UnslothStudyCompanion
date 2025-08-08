@@ -1,0 +1,92 @@
+---
+title: "Reinforcement Learning Guide"
+id: "reinforcement-learning"
+track: "Advanced Techniques"
+order: 1
+---
+
+import Quiz from "../../components/Quiz.tsx";
+import { Check } from "../../components/Checklist.tsx";
+import Base from "../../layouts/Base.astro";
+
+<Base title="Reinforcement Learning Guide">
+  <h1>💡 Reinforcement Learning Guide</h1>
+  <p>Objectives: Understand RL techniques like DPO, ORPO, KTO, and GRPO for training better AI agents.</p>
+
+  ## What is Reinforcement Learning for LLMs?
+
+  RL helps align language models with human preferences and improve their reasoning capabilities:
+  - **Alignment**: Make models more helpful, harmless, and honest
+  - **Reasoning**: Train models to think step-by-step
+  - **Agent Behavior**: Enable complex, multi-turn interactions
+
+  ## Key RL Algorithms
+
+  ### DPO (Direct Preference Optimization)
+  - **Purpose**: Align model outputs with human preferences
+  - **How it works**: Train on preference pairs (chosen vs rejected responses)
+  - **Advantages**: Simpler than RLHF, more stable training
+  - **Use cases**: Improving response quality, reducing harmful outputs
+
+  ### ORPO (Odds Ratio Preference Optimization)
+  - **Purpose**: Efficient preference learning
+  - **How it works**: Uses odds ratios to learn preferences
+  - **Advantages**: Faster convergence than DPO
+  - **Use cases**: Quick alignment with limited data
+
+  ### KTO (Kahneman-Tversky Optimization)
+  - **Purpose**: Human-like decision making
+  - **How it works**: Models loss aversion and reference dependence
+  - **Advantages**: More psychologically realistic
+  - **Use cases**: Decision-making tasks, risk assessment
+
+  ### GRPO (Group Relative Policy Optimization)
+  - **Purpose**: Train reasoning models and AI agents
+  - **How it works**: Group-based policy updates for multi-step reasoning
+  - **Advantages**: Better for complex, multi-turn scenarios
+  - **Use cases**: Mathematical reasoning, coding, agent behavior
+
+  ## Unsloth's ART (Agent Reinforcement Trainer)
+
+  ART simplifies RL training with GRPO:
+  - **Easy setup**: Minimal configuration required
+  - **Efficient**: Optimized for Unsloth's architecture
+  - **Scalable**: Works from single GPU to multi-GPU setups
+  - **Integrated**: Seamlessly works with existing Unsloth workflows
+
+  ## RL Training Process
+
+  1. **Start with Base Model**: Use a pre-trained or fine-tuned model
+  2. **Prepare Preference Data**: Collect or generate preference pairs
+  3. **Choose Algorithm**: DPO for general alignment, GRPO for reasoning
+  4. **Configure Training**: Set hyperparameters and reward functions
+  5. **Train**: Monitor reward signals and convergence
+  6. **Evaluate**: Test on reasoning benchmarks or agent tasks
+
+  ## Best Practices
+
+  ### Data Requirements
+  - **Quality over quantity**: Better preference data beats more data
+  - **Diverse scenarios**: Cover various use cases and edge cases
+  - **Clear preferences**: Obvious differences between chosen/rejected responses
+
+  ### Training Tips
+  - **Start conservative**: Lower learning rates than supervised fine-tuning
+  - **Monitor carefully**: RL training can be unstable
+  - **Regular checkpoints**: Save frequently in case of divergence
+  - **Validation important**: Use held-out data to check generalization
+
+  ## Checklist
+  <Check id="understand-rl-purpose">Understand why RL is useful for LLMs</Check>
+  <Check id="algorithm-choice">Chosen appropriate RL algorithm for task</Check>
+  <Check id="preference-data">Prepared or sourced preference datasets</Check>
+  <Check id="training-setup">Configured RL training pipeline</Check>
+  <Check id="evaluation-plan">Evaluation strategy for RL model performance</Check>
+
+  ## Quick Quiz
+  <Quiz lessonId="reinforcement-learning" items={[
+    { id:"q1", q:"What's the main purpose of DPO in LLM training?", choices:["Faster inference","Preference alignment","Smaller model size","Better tokenization"], answer:1, explain:"DPO directly optimizes for human preferences without needing a separate reward model." },
+    { id:"q2", q:"Which RL algorithm is best for training reasoning models?", choices:["DPO","ORPO","KTO","GRPO"], answer:3, explain:"GRPO (Group Relative Policy Optimization) is specifically designed for multi-step reasoning tasks." },
+    { id:"q3", q:"What type of data does RL training typically require?", choices:["More text data","Preference pairs","Code examples","Multilingual data"], answer:1, explain:"RL algorithms like DPO and ORPO learn from preference pairs showing which responses are better." }
+  ]} />
+</Base>

@@ -1,0 +1,109 @@
+---
+title: "Model Deployment Guide"
+id: "model-deployment"
+track: "Practical Applications"
+order: 1
+---
+
+import Quiz from "../../components/Quiz.tsx";
+import { Check } from "../../components/Checklist.tsx";
+import Base from "../../layouts/Base.astro";
+
+<Base title="Model Deployment Guide">
+  <h1>🖥️ Model Deployment Guide</h1>
+  <p>Objectives: Learn to save and deploy your fine-tuned models using various formats and platforms.</p>
+
+  ## Deployment Formats
+
+  ### GGUF (GPT-Generated Unified Format)
+  **Best for**: Local inference, resource-constrained environments
+  - **Advantages**: Smaller file sizes, CPU inference support, quantization options
+  - **Use cases**: Personal computers, edge devices, Ollama integration
+  - **Quantization levels**: Q4_K_M (balanced), Q8_0 (higher quality), Q2_K (smallest)
+
+  ### Ollama Integration
+  **Best for**: Easy local deployment and API access
+  - **Advantages**: Simple setup, REST API, model management
+  - **Use cases**: Local development, prototyping, personal assistants
+  - **Features**: Automatic quantization, streaming responses, model switching
+
+  ### vLLM Format
+  **Best for**: High-throughput production serving
+  - **Advantages**: Optimized inference, batching, GPU acceleration
+  - **Use cases**: Production APIs, high-concurrency services
+  - **Features**: PagedAttention, continuous batching, multi-GPU support
+
+  ### Hugging Face Hub
+  **Best for**: Sharing and collaboration
+  - **Advantages**: Version control, community access, integration ecosystem
+  - **Use cases**: Public models, research collaboration, model distribution
+  - **Features**: Model cards, datasets, spaces integration
+
+  ## Deployment Process
+
+  ### 1. Save Your Model
+  ```python
+  # Save to Hugging Face format
+  model.save_pretrained("./my-model")
+  tokenizer.save_pretrained("./my-model")
+
+  # Save to GGUF
+  model.save_pretrained_gguf("my-model", tokenizer)
+
+  # Save for Ollama
+  model.save_pretrained_ollama("my-model", tokenizer)
+  ```
+
+  ### 2. Test Locally
+  - Verify model loads correctly
+  - Test inference quality
+  - Benchmark performance metrics
+  - Validate memory usage
+
+  ### 3. Deploy to Target Platform
+  - **Local**: Use Ollama or direct loading
+  - **Cloud**: Deploy to Hugging Face Spaces, AWS, GCP
+  - **Production**: Use vLLM for high-throughput serving
+
+  ## Performance Optimization
+
+  ### Quantization Options
+  - **FP16**: 50% size reduction, minimal quality loss
+  - **INT8**: 75% size reduction, slight quality loss
+  - **INT4**: 87.5% size reduction, noticeable but acceptable loss
+  - **INT2**: 93.75% size reduction, significant quality loss
+
+  ### Inference Optimization
+  - **Batch processing**: Group requests for efficiency
+  - **KV caching**: Speed up sequential generation
+  - **Attention optimization**: Use FlashAttention for memory efficiency
+  - **Model parallelism**: Split large models across GPUs
+
+  ## Monitoring and Maintenance
+
+  ### Performance Metrics
+  - **Latency**: Response time per request
+  - **Throughput**: Requests per second
+  - **Memory usage**: RAM and VRAM consumption
+  - **Quality metrics**: BLEU, ROUGE, human evaluation
+
+  ### Version Management
+  - Track model versions and training data
+  - A/B test different model variants
+  - Rollback capabilities for issues
+  - Continuous evaluation on test sets
+
+  ## Checklist
+  <Check id="format-chosen">Selected appropriate deployment format</Check>
+  <Check id="local-tested">Tested model locally before deployment</Check>
+  <Check id="performance-benchmarked">Benchmarked inference performance</Check>
+  <Check id="monitoring-setup">Set up monitoring and logging</Check>
+  <Check id="version-tracked">Implemented version control and rollback</Check>
+
+  ## Quick Quiz
+  <Quiz lessonId="model-deployment" items={[
+    { id:"q1", q:"Which format is best for local CPU inference?", choices:["Hugging Face","GGUF","vLLM","PyTorch"], answer:1, explain:"GGUF is optimized for local inference with CPU support and efficient quantization." },
+    { id:"q2", q:"What's the main advantage of vLLM for production?", choices:["Smaller models","Better quality","High throughput","Easier setup"], answer:2, explain:"vLLM is specifically optimized for high-throughput production serving with advanced batching." },
+    { id:"q3", q:"Which quantization offers the best quality-size trade-off?", choices:["INT2","INT4","INT8","FP16"], answer:2, explain:"INT8 provides 75% size reduction with only slight quality loss, offering good balance." }
+  ]} />
+</Base>
